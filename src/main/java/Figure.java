@@ -1,4 +1,6 @@
 import java.awt.*;
+import java.awt.geom.Point2D;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 /**
@@ -11,6 +13,7 @@ public class Figure implements Comparable<Figure>
     private final Point a;
     private final Point e;
     private final Point f;
+    public Rectangle rec;
     Figure(Point a, Point e, Point f)
     {
         this.a = a;
@@ -22,6 +25,7 @@ public class Figure implements Comparable<Figure>
         {
             throw new IllegalArgumentException("Точки не могут быть на одной линии");
         }
+        rec = new Rectangle(a, e, f);
     }
 
     private double areaOfTriangle(Point a, Point e, Point f)
@@ -29,6 +33,10 @@ public class Figure implements Comparable<Figure>
         double area = Math.abs(0.5 * (a.x * (e.y - f.y) + e.x * (f.y - a.y) + f.x * (a.y - e.y)));
         log.info("Выдана площадь равная: {}", area);
         return area;
+    }
+    public double area()
+    {
+        return areaOfTriangle(a, e, f);
     }
 
     public int compareTo(Figure o) {
@@ -45,5 +53,17 @@ public class Figure implements Comparable<Figure>
         }
         log.info("При сравнении выдано 0");
         return 0;
+    }
+
+    public boolean pointInFigure(double x, double y)
+    {
+        double p1 = cross(a, e, x, y);
+        double p2 = cross(e, f, x, y);
+        double p3 = cross(f, a, x, y);
+        return (p1 >= 0 && p2 >= 0 && p3 >= 0) || ((p1 <= 0) && (p2 <= 0) && (p3 <= 0));
+    }
+
+    private double cross(Point p1, Point p2, double x, double y) {
+        return (double)(p2.x - p1.x)*(y - p1.y) - (double)(p2.y - p1.y)*(x - p1.x);
     }
 }
