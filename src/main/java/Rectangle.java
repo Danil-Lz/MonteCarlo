@@ -5,7 +5,8 @@ import java.awt.*;
 
 public class Rectangle
 {
-    public Point a, b, c, d;
+    private final Point a;
+    private final Point c;
     private static final Logger log = LoggerFactory.getLogger(Rectangle.class);
 
     Rectangle(Point a, Point e, Point f)
@@ -15,11 +16,17 @@ public class Rectangle
         int minX = Math.min(a.x, Math.min(e.x, f.x));
         int minY = Math.min(a.y, Math.min(e.y, f.y));
         this.a = new Point(minX, maxY);
-        b = new Point(minX, minY);
         c = new Point(maxX, minY);
-        d = new Point(maxX, maxY);
-        log.info("Создан с координатами ax = {}, ay = {},\nbx = {}, by = {}, cx = {}, cy = {}, dx = {}, dy = {}",
-                a.x, a.y, b.x, b.y, c.x, c.y, d.x, d.y);
+        log.info("Создан прямоугольник с координатами ax = {}, ay = {},\nbx = {}, by = {}, cx = {}, cy = {}, dx = {}, dy = {}",
+                a.x, a.y, a.x, c.y, c.x, c.y, c.x, a.y);
+    }
+
+    public Point getA() {
+        return a;
+    }
+    public Point getC()
+    {
+        return c;
     }
 
     public double area()

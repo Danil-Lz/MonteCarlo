@@ -13,8 +13,8 @@ public class MonteCarlo
         Random random = new Random();
         for (int i = 0; i < N; i++)
         {
-            double x = figure.rec.a.x + (figure.rec.d.x - figure.rec.a.x) * random.nextDouble();
-            double y = figure.rec.b.y + (figure.rec.d.y - figure.rec.c.y) * random.nextDouble();
+            double x = figure.rec.getA().x + (figure.rec.getC().x - figure.rec.getA().x) * random.nextDouble();
+            double y = figure.rec.getC().y + (figure.rec.getA().y - figure.rec.getC().y) * random.nextDouble();
             if(figure.pointInFigure(x, y))
             {
                 M++;
