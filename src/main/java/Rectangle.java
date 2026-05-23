@@ -5,6 +5,7 @@ import java.awt.*;
 
 public class Rectangle
 {
+    //Для хранения информации о прямоугольнике используются 2 точки. Левая верхняя и правая нижняя
     private final Point a;
     private final Point c;
     private static final Logger log = LoggerFactory.getLogger(Rectangle.class);
@@ -18,7 +19,7 @@ public class Rectangle
         this.a = new Point(minX, maxY);
         c = new Point(maxX, minY);
         log.info("Создан прямоугольник с координатами ax = {}, ay = {},\nbx = {}, by = {}, cx = {}, cy = {}, dx = {}, dy = {}",
-                a.x, a.y, a.x, c.y, c.x, c.y, c.x, a.y);
+                this.a.x, this.a.y, this.a.x, c.y, c.x, c.y, c.x, this.a.y);
     }
 
     public Point getA() {
@@ -28,7 +29,7 @@ public class Rectangle
     {
         return c;
     }
-
+    //Вывод площади прямоугольника
     public double area()
     {
         double area = Math.abs((c.x - a.x) * (a.y - c.y));

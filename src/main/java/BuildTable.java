@@ -1,13 +1,13 @@
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.Arrays;
 import java.util.Vector;
 
+//Класс для вывода в таблицу с помощью Swing
 public class BuildTable
 {
+    //Функция создания модели для таблицы
     private static DefaultTableModel buildTableModel(String[][] rs) {
 
         Vector<String> columnNames = new Vector<>(Arrays.asList("N","Результат", "Погрешность %", "Время"));
@@ -22,7 +22,7 @@ public class BuildTable
 
         return new DefaultTableModel(data, columnNames);
     }
-
+    //Функция создания окна и добавления в него таблицы
     public static void printTable(String[][] rs)
     {
         DefaultTableModel model = buildTableModel(rs);

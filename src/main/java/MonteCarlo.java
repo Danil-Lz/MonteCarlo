@@ -6,6 +6,7 @@ import java.util.Random;
 
 public class MonteCarlo
 {
+    //Просчитывает площадь фигуры, с помощью метода Монте-Карло
     private static final Logger log = LoggerFactory.getLogger(MonteCarlo.class);
     public static double MonteCarloArea(long N, Figure figure)
     {

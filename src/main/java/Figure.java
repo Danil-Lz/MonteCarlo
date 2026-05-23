@@ -1,6 +1,4 @@
 import java.awt.*;
-import java.awt.geom.Point2D;
-
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 /**
@@ -21,26 +19,22 @@ public class Figure implements Comparable<Figure>
         this.f = f;
         log.info("Созданы точки с координатами x1 = {}, y1 = {}, x2 = {}, y2 = {}, x3 = {}, y3 = {}",
                 this.a.x, this.a.y, this.e.x, this.e.y, this.f.x, this.f.y);
-        if (areaOfTriangle(a, e, f) < EPS)
+        if (areaOfTriangle() < EPS)
         {
             throw new IllegalArgumentException("Точки не могут быть на одной линии");
         }
         rec = new Rectangle(a, e, f);
     }
-
-    private double areaOfTriangle(Point a, Point e, Point f)
+    //Вывод площади треугольника
+    public double areaOfTriangle()
     {
         double area = Math.abs(0.5 * (a.x * (e.y - f.y) + e.x * (f.y - a.y) + f.x * (a.y - e.y)));
         log.info("Выдана площадь равная: {}", area);
         return area;
     }
-    public double area()
-    {
-        return areaOfTriangle(a, e, f);
-    }
-
+    //Функция сравнения
     public int compareTo(Figure o) {
-        double areaDiff = areaOfTriangle(a, e, f) - areaOfTriangle(o.a, o.e, o.f);
+        double areaDiff = areaOfTriangle() - o.areaOfTriangle();
         if (areaDiff < 0)
         {
             log.info("При сравнении выдано -1");
@@ -54,7 +48,7 @@ public class Figure implements Comparable<Figure>
         log.info("При сравнении выдано 0");
         return 0;
     }
-
+    //Функция для проверки нахождения точки внутри фигуры
     public boolean pointInFigure(double x, double y)
     {
         double p1 = cross(a, e, x, y);
