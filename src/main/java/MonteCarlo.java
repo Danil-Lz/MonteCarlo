@@ -22,7 +22,7 @@ public class MonteCarlo
             }
         }
         double area = figure.rec.area() * M / N;
-        log.info("Выдана площадь с помощью метода Монте-Карло равная {}", area);
+        log.debug("Выдана площадь с помощью метода Монте-Карло равная {}", area);
         return area;
     }
 }

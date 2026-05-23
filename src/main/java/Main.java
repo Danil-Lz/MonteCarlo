@@ -14,13 +14,13 @@ public class Main
         String[][] testInfo = new String[6][4];
         int N = 1000;
         // 6 повторений эксперимента
+        System.out.println("Площадь : " + figure.areaOfTriangle());
         for(int i = 0; i < testInfo.length; i++)
         {
             long startTime = System.currentTimeMillis();
             double area = MonteCarlo.MonteCarloArea(N, figure);
             long resultTime = System.currentTimeMillis() - startTime;
             System.out.println("Площадь Монте-Карло: " + area);
-            System.out.println("Площадь : " + figure.areaOfTriangle());
             testInfo[i][0] = "" + N;
             testInfo[i][1] = "" + area;
             testInfo[i][2] = "" + (Math.abs(area - figure.areaOfTriangle())/area * 100);

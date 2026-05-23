@@ -33,7 +33,7 @@ public class Rectangle
     public double area()
     {
         double area = Math.abs((c.x - a.x) * (a.y - c.y));
-        log.info("Выдана площадь прямоугольника равная {}", area);
+        log.debug("Выдана площадь прямоугольника равная {}", area);
         return area;
     }
 }

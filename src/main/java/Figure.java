@@ -7,7 +7,6 @@ import org.slf4j.LoggerFactory;
 public class Figure implements Comparable<Figure>
 {
     private static final Logger log = LoggerFactory.getLogger(Figure.class);
-    private final double EPS = 1e-8;
     private final Point a;
     private final Point e;
     private final Point f;
@@ -19,7 +18,7 @@ public class Figure implements Comparable<Figure>
         this.f = f;
         log.info("Созданы точки с координатами x1 = {}, y1 = {}, x2 = {}, y2 = {}, x3 = {}, y3 = {}",
                 this.a.x, this.a.y, this.e.x, this.e.y, this.f.x, this.f.y);
-        if (areaOfTriangle() < EPS)
+        if (areaOfTriangle() < 1e-8)
         {
             throw new IllegalArgumentException("Точки не могут быть на одной линии");
         }
@@ -29,7 +28,7 @@ public class Figure implements Comparable<Figure>
     public double areaOfTriangle()
     {
         double area = Math.abs(0.5 * (a.x * (e.y - f.y) + e.x * (f.y - a.y) + f.x * (a.y - e.y)));
-        log.info("Выдана площадь равная: {}", area);
+        log.debug("Выдана площадь равная: {}", area);
         return area;
     }
     //Функция сравнения

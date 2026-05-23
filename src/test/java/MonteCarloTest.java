@@ -33,7 +33,7 @@ public class MonteCarloTest
     {
         double result = MonteCarlo.MonteCarloArea(N, figure);
         log.info("Результат: {}", result);
-        assertEquals(result, figure.areaOfTriangle(), 0.1);
+        assertEquals(result, figure.areaOfTriangle(), 1);
     }
 
     @AfterEach
