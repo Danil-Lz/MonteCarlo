@@ -4,13 +4,12 @@ import org.slf4j.LoggerFactory;
 /**
  * Фигура aef варианта 23
  */
-public class Figure implements Comparable<Figure>
+public class Figure extends Figures
 {
     private static final Logger log = LoggerFactory.getLogger(Figure.class);
     private final Point a;
     private final Point e;
     private final Point f;
-    public Rectangle rec;
     Figure(Point a, Point e, Point f)
     {
         this.a = a;
@@ -18,22 +17,22 @@ public class Figure implements Comparable<Figure>
         this.f = f;
         log.info("Созданы точки с координатами x1 = {}, y1 = {}, x2 = {}, y2 = {}, x3 = {}, y3 = {}",
                 this.a.x, this.a.y, this.e.x, this.e.y, this.f.x, this.f.y);
-        if (areaOfTriangle() < 1e-8)
+        if (area() < 1e-8)
         {
             throw new IllegalArgumentException("Точки не могут быть на одной линии");
         }
         rec = new Rectangle(a, e, f);
     }
     //Вывод площади треугольника
-    public double areaOfTriangle()
+    public double area()
     {
         double area = Math.abs(0.5 * (a.x * (e.y - f.y) + e.x * (f.y - a.y) + f.x * (a.y - e.y)));
         log.debug("Выдана площадь равная: {}", area);
         return area;
     }
     //Функция сравнения
-    public int compareTo(Figure o) {
-        double areaDiff = areaOfTriangle() - o.areaOfTriangle();
+    public int compareTo(Figures o) {
+        double areaDiff = area() - o.area();
         if (areaDiff < 0)
         {
             log.info("При сравнении выдано -1");

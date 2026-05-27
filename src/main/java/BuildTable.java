@@ -8,22 +8,29 @@ import java.util.Vector;
 public class BuildTable
 {
     //Функция создания модели для таблицы
-    private static DefaultTableModel buildTableModel(String[][] rs) {
+    private static DefaultTableModel buildTableModel(String[][][] rs) {
 
-        Vector<String> columnNames = new Vector<>(Arrays.asList("N","Результат", "Погрешность %", "Время"));
+        Vector<String> columnNames = new Vector<>(Arrays.asList("Номер эксперимента", "N","Результат", "Погрешность %", "Время"));
         Vector<Vector<Object>> data = new Vector<>();
-        for (int i = 0; i < rs.length; i++) {
-            Vector<Object> row = new Vector<>();
-            for (int j = 0; j < rs[i].length; j++) {
-                row.add(rs[i][j]);
+        for (int i = 0; i < rs.length; i++)
+        {
+            for (int j = 0; j < rs[i].length; j++)
+            {
+                Vector<Object> row = new Vector<>();
+                for (int k = 0; k < rs[i][j].length; k++)
+                {
+                    row.add(rs[i][j][k]);
+                }
+                data.add(row);
             }
+            Vector<Object> row = new Vector<>();
             data.add(row);
         }
 
         return new DefaultTableModel(data, columnNames);
     }
     //Функция создания окна и добавления в него таблицы
-    public static void printTable(String[][] rs)
+    public static void printTable(String[][][] rs)
     {
         DefaultTableModel model = buildTableModel(rs);
         JTable table = new JTable(model);
@@ -34,4 +41,5 @@ public class BuildTable
         TableFrame.setSize(600, 300);
         TableFrame.setVisible(true);
     }
+
 }
