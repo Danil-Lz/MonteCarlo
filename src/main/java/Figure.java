@@ -1,0 +1,61 @@
+import java.awt.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+/**
+ * Фигура aef варианта 23
+ */
+public class Figure extends Figures
+{
+    private static final Logger log = LoggerFactory.getLogger(Figure.class);
+    private final Point a;
+    private final Point e;
+    private final Point f;
+    Figure(Point a, Point e, Point f)
+    {
+        this.a = a;
+        this.e = e;
+        this.f = f;
+        log.info("Созданы точки с координатами x1 = {}, y1 = {}, x2 = {}, y2 = {}, x3 = {}, y3 = {}",
+                this.a.x, this.a.y, this.e.x, this.e.y, this.f.x, this.f.y);
+        if (area() < 1e-8)
+        {
+            throw new IllegalArgumentException("Точки не могут быть на одной линии");
+        }
+        rec = new Rectangle(a, e, f);
+    }
+    //Вывод площади треугольника
+    public double area()
+    {
+        double area = Math.abs(0.5 * (a.x * (e.y - f.y) + e.x * (f.y - a.y) + f.x * (a.y - e.y)));
+        log.debug("Выдана площадь равная: {}", area);
+        return area;
+    }
+    //Функция сравнения
+    public int compareTo(Figures o) {
+        double areaDiff = area() - o.area();
+        if (areaDiff < 0)
+        {
+            log.info("При сравнении выдано -1");
+            return -1;
+        }
+        else if (areaDiff > 0)
+        {
+            log.info("При сравнении выдано 1");
+            return 1;
+        }
+        log.info("При сравнении выдано 0");
+        return 0;
+    }
+    //Функция для проверки нахождения точки внутри фигуры
+    public boolean pointInFigure(double x, double y)
+    {
+        double p1 = cross(a, e, x, y);
+        double p2 = cross(e, f, x, y);
+        double p3 = cross(f, a, x, y);
+        return (p1 >= 0 && p2 >= 0 && p3 >= 0) || ((p1 <= 0) && (p2 <= 0) && (p3 <= 0));
+    }
+
+    private double cross(Point p1, Point p2, double x, double y) {
+        return (double)(p2.x - p1.x)*(y - p1.y) - (double)(p2.y - p1.y)*(x - p1.x);
+    }
+}
